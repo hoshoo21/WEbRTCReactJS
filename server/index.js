@@ -1,25 +1,42 @@
 import express from 'express';
 import http from 'http';
 import cors from 'cors';
-
+import { Server } from 'socket.io';
+import { Socket } from 'dgram';
 
 const  PORT = process.env.PORT||6000;
 
 const app = express();
 
 const server = http.createServer(app);
-
+const io = new Server(server,{
+    cors:{
+        origin:"*",
+        methods:["GET","POST",]
+    }
+});
 app.use(cors());
 
 app.get("/",(req,res)=>{
     res.send("hello from server");
 });
 
+io.on("connection",(socket)=>{
+    console.log(`User Connected of the id :${socket.id}`);
+
+    socket.on("disconnect",()=>{
+       hanldeDisConnect(socket.id);
+    })
+    
+})
 server.listen(PORT, ()=>{
     console.log(`server is listening on ${PORT}`);
 });
 
 
+const hanldeDisConnect=(id)=>{
+    console.log(`User diconnected of the id :${id}`);
 
+}
 
 
