@@ -11,7 +11,7 @@ export const mapSlice = createSlice({
     initialState,
     reducers:{
         setMyLocation:(state,action)=>{
-            state.myLocation-action.payload;
+            state.myLocation=action.payload;
         }
     }
 })
