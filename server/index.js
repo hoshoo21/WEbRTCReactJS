@@ -4,10 +4,12 @@ import cors from 'cors';
 import { Server } from 'socket.io';
 import { Socket } from 'dgram';
 
-const  PORT = process.env.PORT||6000;
+const  PORT = process.env.PORT||4000;
 
 const app = express();
 
+
+const onlineUsers = {};
 const server = http.createServer(app);
 const io = new Server(server,{
     cors:{
@@ -23,7 +25,7 @@ app.get("/",(req,res)=>{
 
 io.on("connection",(socket)=>{
     console.log(`User Connected of the id :${socket.id}`);
-
+    socket.on("login-event",(data)=> handleLoginEvent(socket,data));
     socket.on("disconnect",()=>{
        hanldeDisConnect(socket.id);
     })
@@ -36,7 +38,18 @@ server.listen(PORT, ()=>{
 
 const hanldeDisConnect=(id)=>{
     console.log(`User diconnected of the id :${id}`);
-
+    removeOnlineUser(id);
 }
 
-
+const handleLoginEvent=(socket,data)=>{
+    onlineUsers[socket.id]={
+        userName :data.userName,
+        coords : data.coords
+    }
+    console.log(onlineUsers);
+}
+const removeOnlineUser=(id)=>{
+    if (onlineUsers[id]){
+        delete onlineUsers[id];
+    }
+}
