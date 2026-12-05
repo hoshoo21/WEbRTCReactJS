@@ -13,7 +13,6 @@ import { proceedWithLogin } from '../store/LoginPageActions'
 
 
 const isValieUserName =(userName)=>{
-  console.log(userName.length>0 && userName.length < 10 && !userName.includes(" "));  
   return userName.length>0 && userName.length < 10 && !userName.includes(" ");
 }
 
@@ -32,7 +31,7 @@ function LoginPage() {
   const dispatch = useDispatch();
   const hanldeLogin=()=>{
    proceedWithLogin({userName:userName,coords:{lng:myLocation.lng, lat:myLocation.lat} });
-   // navigate("/map");
+   navigate("/map");
   } 
   
   const onSuccess=(position)=>{
@@ -40,7 +39,7 @@ function LoginPage() {
     setLocationErrorOccured(false);
     // const latitude = position.coords.latitude;
     // const longitude = position.coords.longitude;
-     const latitude = position.latitude;
+    const latitude = position.latitude;
     const longitude = position.longitude;
     
     dispatch(setMyLocation({

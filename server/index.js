@@ -28,7 +28,8 @@ io.on("connection",(socket)=>{
     socket.on("login-event",(data)=> handleLoginEvent(socket,data));
     socket.on("disconnect",()=>{
        hanldeDisConnect(socket.id);
-    })
+       broadCastUserDisconnection(socket.id);
+    });
     
 })
 server.listen(PORT, ()=>{
@@ -38,15 +39,29 @@ server.listen(PORT, ()=>{
 
 const hanldeDisConnect=(id)=>{
     console.log(`User diconnected of the id :${id}`);
+    
     removeOnlineUser(id);
 }
 
 const handleLoginEvent=(socket,data)=>{
+    socket.join("logged-users");
     onlineUsers[socket.id]={
         userName :data.userName,
         coords : data.coords
     }
-    console.log(onlineUsers);
+    //console.log(onlineUsers);
+    io.to("logged-users").emit("online-users",convertOnlineUsersToArray())
+}
+const convertOnlineUsersToArray=()=>{
+    const users = [];
+    
+    Object.entries(onlineUsers).forEach(([key,value])=>{
+        users.push({socketId:key, userName: value.userName, coords:value.coords});
+    })   
+    return users;
+}
+const broadCastUserDisconnection=(id)=>{
+        io.to('logged-users').emit('user-disconnected',id);
 }
 const removeOnlineUser=(id)=>{
     if (onlineUsers[id]){

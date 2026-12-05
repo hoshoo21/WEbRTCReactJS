@@ -1,0 +1,294 @@
+.map_page_container {
+    height: 100vh;
+    width: 100%;
+}
+
+
+.map_page_card_container {
+    position: absolute;
+    left: 15px;
+    top: 15px;
+    background-color: white;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+    transition: 0.3s;
+    border-radius: 4px;
+    width: 300px;
+    height: 100px;
+    display: flex;
+    flex-direction: column;
+}
+
+.map_page_card_container:hover {
+    box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2);
+}
+
+.map_page_marker_container {
+    width: 30px;
+    height: 30px;
+    position: relative;
+}
+
+.map_page_marker_img {
+    width: 100%;
+    height: 100%;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.map_page_marker_img:hover {
+    box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2);
+}
+
+.map_page_marker_text {
+    font-size: 16px;
+    color: white;
+    font-weight: 700;
+    position: absolute;
+    margin: 0;
+    padding: 0;
+}
+
+.map_page_card_label {
+    margin: 10px 0 0 10px;
+    padding: 0;
+}
+
+.map_page_card_buttons_container {
+    display: flex;
+    position: absolute;
+    right: 0px;
+    top: 10px;
+}
+
+.map_page_card_separator {
+    height: 100%;
+    width: 2px;
+    background-color: black;
+    border-radius: 8px;
+}
+
+.map_page_card_img {
+    width: 45px;
+    height: 45px;
+    margin-right: 15px;
+    transition: 0.3s
+}
+
+.map_page_card_img:hover {
+    opacity: 0.6
+}
+
+.map_page_v_rooms_list {
+    position: absolute;
+    bottom: 25px;
+    right: 45px;
+    display: flex;
+    flex-direction: row-reverse;
+}
+
+.map_page_v_rooms_join_button {
+    width: 45px;
+    height: 45px;
+    margin-right: 15px;
+    border-radius: 45px;
+    background-color: #00ffff;
+    font-size: 24px;
+    border: none;
+    transition: 0.3s
+}
+
+.map_page_v_rooms_join_button:hover {
+    opacity: 0.6
+}
+
+.map_page_v_rooms_join_button:active {
+    background-color: black;
+}
+
+.map_page_v_rooms_videos_container {
+    position: absolute;
+    display: flex;
+    flex-direction: column-reverse;
+    right: 10px;
+    bottom: 150px;
+    width: 250px;
+    align-items: flex-end;
+}
+
+.map_page_v_rooms_video_container {
+    height: 200px;
+    width: 250px;
+    background-color: black;
+    width: 100%;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.m_page_v_rooms_video_buttons_container {
+    display: flex;
+    width: 100%;
+    justify-content: space-evenly;
+}
+
+.m_page_v_rooms_video_button {
+    width: 50px;
+    height: 50px;
+    border-radius: 50px;
+    background-color: aqua;
+    font-size: 16px;
+    border: none;
+    transition: 0.3s;
+}
+
+.m_page_v_rooms_video_button:hover {
+    opacity: 0.6;
+}
+
+/* =========================================
+   2. TACTICAL NODE MARKERS (NO SKULL/ICONS)
+   ========================================= */
+.tactical-marker {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Color variables (Default: Standard Green) */
+    --ring-outer: #749c2e;
+    --ring-inner: #a4d644;
+    --core-color: #eef7c8;
+    --glow-color: rgba(164, 214, 68, 0.45);
+  }
+
+  .tactical-marker.variant-alert {
+    --ring-outer: #b85d19;
+    --ring-inner: #f28522;
+    --core-color: #ffd8a8;
+    --glow-color: rgba(242, 133, 34, 0.45);
+  }
+
+  .tactical-reticle-outer {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 5px solid var(--ring-outer);
+    box-sizing: border-box;
+    /* Creates the 4 directional gaps in the outer ring */
+    -webkit-mask-image: conic-gradient(
+      transparent 0deg 14deg, black 14deg 76deg,
+      transparent 76deg 104deg, black 104deg 166deg,
+      transparent 166deg 194deg, black 194deg 256deg,
+      transparent 256deg 284deg, black 284deg 346deg,
+      transparent 346deg 360deg
+    );
+    mask-image: conic-gradient(
+      transparent 0deg 14deg, black 14deg 76deg,
+      transparent 76deg 104deg, black 104deg 166deg,
+      transparent 166deg 194deg, black 194deg 256deg,
+      transparent 256deg 284deg, black 284deg 346deg,
+      transparent 346deg 360deg
+    );
+  }
+  
+  /* Inner Solid Ring */
+  .tactical-reticle-inner {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: var(--ring-inner);
+    border: 3px solid #1c2810; /* Dark gap separator */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 8px var(--glow-color);
+  }
+  
+  /* Clean Center Dot (Replaces the skull/lock icons) */
+  .tactical-core {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--core-color);
+  }
+  
+  /* Active Selection Brackets (like node 247) */
+  .tactical-marker.is-active::before {
+    content: "";
+    position: absolute;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    box-sizing: border-box;
+    -webkit-mask-image: conic-gradient(
+      black 0deg 35deg, transparent 35deg 55deg,
+      black 55deg 125deg, transparent 125deg 145deg,
+      black 145deg 215deg, transparent 215deg 235deg,
+      black 235deg 305deg, transparent 305deg 325deg,
+      black 325deg 360deg
+    );
+    mask-image: conic-gradient(
+      black 0deg 35deg, transparent 35deg 55deg,
+      black 55deg 125deg, transparent 125deg 145deg,
+      black 145deg 215deg, transparent 215deg 235deg,
+      black 235deg 305deg, transparent 305deg 325deg,
+      black 325deg 360deg
+    );
+    animation: radar-pulse 2.5s infinite ease-in-out;
+  }
+  
+  @keyframes radar-pulse {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.08); opacity: 0.4; }
+  }
+  
+  /* =========================================
+     3. ANGLED CALLOUT LABEL & STARS
+     ========================================= */
+  .tactical-label {
+    position: absolute;
+    bottom: -14px;
+    left: -34px;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 0px #111a08;
+    padding-bottom: 2px;
+    border-bottom: 2px solid var(--ring-inner);
+    pointer-events: none;
+  }
+  
+  /* Diagonal pointer line connecting the underline to the node */
+  .tactical-label::after {
+    content: "";
+    position: absolute;
+    right: -11px;
+    bottom: -2px;
+    width: 14px;
+    height: 2px;
+    background-color: var(--ring-inner);
+    transform: rotate(-45deg);
+    transform-origin: left bottom;
+  }
+  
+  /* Optional 3-Star Rating Arc above the node */
+  .tactical-stars {
+    position: absolute;
+    top: -18px;
+    display: flex;
+    gap: 3px;
+    font-size: 11px;
+    line-height: 1;
+    text-shadow: 1px 1px 0 #0c1205;
+  }
+  .tactical-stars span:nth-child(2) {
+    transform: translateY(-4px); /* Raises the middle star */
+  }
+  .star-earned { color: #ffb72b; }
+  .star-empty  { color: #121a0a; }
